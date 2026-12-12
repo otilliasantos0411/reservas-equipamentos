@@ -1,0 +1,22 @@
+{{#if termo}}<h2 class="mb-3">Resultados para "{{termo}}"</h2>{{/if}}
+{{#if equipamentos}}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {{#each equipamentos}}
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{nome}}</h5>
+            <p class="card-text">Categoria: {{categoria}}</p>
+            <p class="card-text">Disponíveis: {{quantidade_disponivel}}</p>
+          </div>
+          <div class="card-footer text-end">
+            <a class="btn btn-light btn-sm" href="/equipamentos/{{_id}}">Detalhes</a>
+            <a class="btn btn-success btn-sm" href="/equipamentos/{{_id}}/reserva">Reservar</a>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  {{#if termo}}<p class="fst-italic">Nenhum equipamento encontrado para a pesquisa.</p>{{else}}<p class="fst-italic fw-semibold">Nenhum equipamento cadastrado.</p>{{/if}}
+{{/if}}

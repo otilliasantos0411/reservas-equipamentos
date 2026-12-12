@@ -1,0 +1,26 @@
+<h2 class="mb-4">Gerenciamento de Reservas</h2>
+{{#if reservas}}
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Data da reserva</th><th>Participante</th><th>Espaço</th><th>Equipamento</th><th>Data de uso</th><th>Período</th><th>Quantidade</th><th>Status</th><th>Última atualização</th><th>Ações</th></tr></thead>
+      <tbody>
+        {{#each reservas}}
+          <tr>
+            <td>{{criada_em}}</td><td>{{participante.nome}}</td><td>{{espaco.nome}}</td><td>{{equipamento}}</td><td>{{data_uso}}</td><td>{{periodo}}</td><td>{{quantidade}}</td><td>{{status}}</td><td>{{atualizada_em}}</td>
+            <td><form action="/reservas/{{id}}/status" method="post" class="d-grid gap-1">
+              <button class="btn btn-warning btn-sm" type="submit" name="status" value="PENDENTE">Pendente</button>
+              <button class="btn btn-success btn-sm" type="submit" name="status" value="CONFIRMADA">Confirmar</button>
+              <button class="btn btn-danger btn-sm" type="submit" name="status" value="CANCELADA">Cancelar</button>
+            </form></td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}<p>Não há reservas cadastradas.</p>{{/if}}
+<h3 class="mt-4 mb-3">Reservas por Espaço</h3>
+<table class="table">
+  <thead><tr><th>Espaço</th><th>Quantidade de reservas</th></tr></thead>
+  <tbody>{{#each contagens}}<tr><td>{{nome}}</td><td>{{total}}</td></tr>{{else}}<tr><td colspan="2">Nenhum espaço cadastrado.</td></tr>{{/each}}</tbody>
+</table>
+<a href="/" class="btn btn-secondary">Voltar</a>

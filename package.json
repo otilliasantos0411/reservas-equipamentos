@@ -1,0 +1,17 @@
+{
+  "name": "reservas-equipamentos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Centro de Atividades - Avaliação Prática 02",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.3",
+    "express": "4.22.3",
+    "hbs": "4.2.0",
+    "mongoose": "8.24.13",
+    "mysql2": "3.26.6",
+    "sequelize": "6.37.8"
+  }
+}

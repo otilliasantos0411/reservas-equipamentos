@@ -1,0 +1,36 @@
+<h2 class="mb-4">Realização de Reserva</h2>
+<p><strong>{{equipamento.nome}}</strong></p>
+<p><strong>Categoria:</strong> {{equipamento.categoria}}</p>
+<p><strong>Disponibilidade:</strong> {{equipamento.quantidade_disponivel}}</p>
+<hr>
+{{#if erro}}<div class="alert alert-danger" role="alert">{{erro}}</div>{{/if}}
+{{#if disponivel}}
+  {{#unless temEspacos}}<div class="alert alert-warning">Nenhum espaço cadastrado. Execute o povoamento inicial.</div>{{/unless}}
+  <form action="/equipamentos/{{equipamento._id}}/reserva" method="post">
+    <div class="mb-3">
+      <label class="form-label" for="data_uso">Data de uso</label>
+      <input class="form-control" type="date" id="data_uso" name="data_uso" value="{{data_uso}}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="periodo">Período</label>
+      <select class="form-select" id="periodo" name="periodo" required>
+        {{#each periodos}}<option value="{{valor}}" {{#if selecionado}}selected{{/if}}>{{rotulo}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="quantidade">Quantidade</label>
+      <input class="form-control" type="number" id="quantidade" name="quantidade" value="{{quantidade}}" min="1" max="{{equipamento.quantidade_disponivel}}" step="1" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="espaco_id">Espaço</label>
+      <select class="form-select" id="espaco_id" name="espaco_id" required>
+        {{#each espacos}}<option value="{{id}}" {{#if selecionado}}selected{{/if}}>{{nome}} — {{localizacao}}</option>{{/each}}
+      </select>
+    </div>
+    <a href="/" class="btn btn-secondary">Voltar</a>
+    <button type="submit" class="btn btn-success" {{#unless temEspacos}}disabled{{/unless}}>Confirmar reserva</button>
+  </form>
+{{else}}
+  <p>Equipamento indisponível para reserva.</p>
+  <a href="/" class="btn btn-secondary">Voltar</a>
+{{/if}}
